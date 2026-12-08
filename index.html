@@ -691,7 +691,7 @@
     const D = 7.5;
     const scale = Math.min((rows * 0.84) / 4.15, (cols * 0.94) / (4.4 * (cellH / cellW)));
     const aspect = cellH / cellW;
-    const cx = cols / 2, cy = rows * (H > W ? 0.5 : 0.47);
+    const cx = cols / 2, cy = rows * (H > W ? 0.465 : 0.45);   // tree sits slightly above centre
     const camY = 1.78;
 
     const tp0 = clamp01((t - T.tree[0]) / (T.tree[1] - T.tree[0])); const treeP = tp0 * tp0 * (3 - 2 * tp0);
