@@ -4,7 +4,7 @@ Bu notlar, claude.ai sohbetinde yapılan işi Claude Code'da devam ettirmek içi
 
 ## Proje
 
-- Tek dosyalık sayfa: `index.html`. ASCII karakterlerle çizilen, dönen 3D Noel ağacı.
+- Tek dosyalık sayfa: `public/index.html`. ASCII karakterlerle çizilen, dönen 3D Noel ağacı.
 - Şarkı dosyanın içine base64 olarak gömülü (`<script id="song-data">`, dosyanın ~1,4 MB'ı). Dışarıdan hiçbir şey yüklemiyor.
 - Çizim WebGL ile yapılıyor; WebGL yoksa canvas 2D'ye geçiyor.
 
@@ -23,9 +23,8 @@ Bu notlar, claude.ai sohbetinde yapılan işi Claude Code'da devam ettirmek içi
 
 ## Sıradaki işler
 
-- [ ] **QR linki, adı görünmeden:** sayfayı Cloudflare Pages'te yayınla (GitHub deposuna bağla). Adres `proje-adi.pages.dev` olur; içinde `yigiterenkaptan` geçmez. Not: hesabın workers.dev alt alan adı `yigiterenkaptan.workers.dev` olduğu için Workers yerine Pages tercih edildi.
-  - Cloudflare'in GitHub'a erişim iznini kullanıcı kendisi onaylamalı.
-  - QR'ı statik (düz) QR üreten bir siteden, doğrudan pages.dev adresiyle oluştur.
+- [x] **QR linki, adı görünmeden:** `pages.dev` bazı internet sağlayıcılarında Türkiye'de engelli olduğu için Cloudflare **Worker** (`workers.dev`) kullanılıyor. Ayar dosyası: `wrangler.jsonc` (Worker adı `christmas-tree`, dosyalar `public/` klasöründen sunuluyor). Hesabın workers.dev alt alan adı nötr bir isimle değiştirilmeli; adres `christmas-tree.<alt-alan-adi>.workers.dev` olur.
+  - QR'ı statik (düz) QR üreten bir yerden, doğrudan workers.dev adresiyle oluştur.
 - [ ] `<head>` içine `<meta name="robots" content="noindex">` ekle (sayfa gizli kalsın).
 - [ ] Sekme gizlenince müziği durdur (`visibilitychange` ile `ac.suspend()` / `ac.resume()`).
 - [ ] İsteğe bağlı: giriş ekranına "Mutlu Yıllar" gibi bir başlık.

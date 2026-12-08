@@ -1,0 +1,9 @@
+{
+  // Static site served by Cloudflare Workers (workers.dev), no server code.
+  // pages.dev is blocked by some providers in Türkiye, so this project uses a Worker instead.
+  "name": "christmas-tree",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
