@@ -12,54 +12,75 @@
   #fx { pointer-events: none; mix-blend-mode: screen; }
   #snd {
     position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
-    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(232, 196, 106, 0.35);
-    background: rgba(15, 15, 15, 0.55); color: #e8c46a; display: none; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(160, 30, 60, 0.55);
+    background: rgba(40, 6, 16, 0.6); color: #d9a7b0; display: none; align-items: center; justify-content: center;
     padding: 0; cursor: pointer; z-index: 3; -webkit-tap-highlight-color: transparent;
   }
   #snd svg { width: 22px; height: 22px; }
   #snd.on .off, #snd:not(.on) .on { display: none; }
   #intro {
     position: fixed; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 22px; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
-    background: radial-gradient(ellipse at 50% 45%, rgba(40, 30, 5, 0.35), rgba(0, 0, 0, 0) 60%);
+    gap: 20px; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(120, 14, 40, 0.42), rgba(60, 6, 20, 0.18) 38%, rgba(0, 0, 0, 0) 68%),
+      radial-gradient(ellipse at 50% 100%, rgba(70, 8, 24, 0.35), rgba(0, 0, 0, 0) 55%);
     transition: opacity 0.9s ease; font-family: "Courier New", Consolas, monospace;
   }
   #intro.gone { opacity: 0; pointer-events: none; }
   #intro:focus { outline: none; }
   #intro:focus-visible .tap { text-decoration: underline; }
-  #intro pre {
-    margin: 0; font: bold 15px/1.0 "Courier New", Consolas, monospace; color: #f2c95a;
-    text-shadow: 0 0 6px rgba(255, 200, 80, 0.85), 0 0 22px rgba(255, 170, 40, 0.45);
-    animation: twinkle 2.4s ease-in-out infinite;
+  #bow {
+    margin: 0; font: bold clamp(11px, 3.6vw, 17px)/1.0 "Courier New", Consolas, monospace;
+    filter: drop-shadow(0 0 10px rgba(150, 20, 50, 0.55)) drop-shadow(0 0 28px rgba(120, 10, 40, 0.35));
+    transform-origin: 50% 20%; animation: sway 4.5s ease-in-out infinite;
   }
   #intro .tap {
-    font-weight: bold; font-size: clamp(18px, 5vw, 24px); color: #f2dca0; letter-spacing: 0.02em;
-    text-shadow: 0 0 10px rgba(255, 200, 80, 0.55);
+    font-weight: bold; font-size: clamp(18px, 5vw, 24px); color: #f3dcc8; letter-spacing: 0.04em;
+    text-shadow: 0 0 10px rgba(170, 30, 60, 0.85), 0 0 26px rgba(120, 10, 40, 0.6);
     animation: breathe 2.4s ease-in-out infinite;
   }
-  #intro .rule { color: #6f9a62; font-size: 14px; }
-  #intro .sub { color: #8a8a8a; font-size: 13px; margin-top: -8px; }
+  #intro .rule { color: #c4985a; font-size: 14px; letter-spacing: 0.1em; text-shadow: 0 0 8px rgba(196, 152, 90, 0.4); }
+  #intro .sub { color: #a88a8e; font-size: 13px; margin-top: -8px; }
   @keyframes breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-  @keyframes twinkle { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
-  @media (prefers-reduced-motion: reduce) { #intro pre, #intro .tap { animation: none; opacity: 1; } }
+  @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  @media (prefers-reduced-motion: reduce) { #bow, #intro .tap { animation: none; opacity: 1; } }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <canvas id="fx"></canvas>
 <div id="intro" role="button" tabindex="0" aria-label="Başlamak için dokun">
-<pre aria-hidden="true">      8
-     888
-    88888
-8888888888888
-  888888888
-   8888888
-  8888 8888
- 888     888</pre>
-  <div class="rule" aria-hidden="true">~ * ~ + ~ * ~</div>
+<pre id="bow" aria-hidden="true"></pre>
+  <div class="rule" aria-hidden="true">* ~ + ~ * ~ + ~ *</div>
   <div class="tap">Başlamak için dokun</div>
   <div class="sub" id="intro-sub" hidden>&#9835; sesi açmayı unutma</div>
 </div>
+<script>
+// burgundy gingham bow for the intro screen, drawn with ASCII characters
+(() => {
+  const M = ['.......ll.....................ll','..lllllLLllll.............llllLLlllll','.lLLLLLLLLLLLll.........llLLLLLLLLLLLl','.lLLLLLLLLLLLLLll.....llLLLLLLLLLLLLLl','..lLLLLLLLLLLLLLlkkkkklLLLLLLLLLLLLLl','...llLLLLLLLLLLlkKKKKKklLLLLLLLLLLll','.....llllllllllllkkkkkllllllllllll','...............ttttttttt','...............tTTTtTTTt','..............tTTTt.tTTTt','.............tTTTTt.tTTTTt','.............tTTTt...tTTTt','............tTTTTt...tTTTTt','...........tTTTTt.....tTTTTt','...........tTTTTt.....tTTTTt','..........tTTTTTt.....tTTTTTt','.........ttttTTt.......tTTtttt','.............ttt.......ttt'];
+  const CREAM = [242, 224, 208], MID = [176, 72, 92], DARK = [112, 14, 38];
+  const out = [];
+  M.forEach((row, r) => {
+    let line = '';
+    for (let c = 0; c < row.length; c++) {
+      const m = row[c];
+      if (m === '.') { line += ' '; continue; }
+      const edge = m === m.toLowerCase(), part = m.toUpperCase();
+      // gingham: 2 columns x 1 row checks; crossing of two dark stripes = darkest
+      const k = ((c >> 1) & 1) + (r & 1);
+      let col = k === 2 ? DARK : k === 1 ? MID : CREAM, ch = edge ? '%' : '#';
+      let f = edge ? 0.7 : 1;                      // folds and outline in shadow
+      if (part === 'K') { col = k === 2 ? MID : k === 1 ? [205, 120, 136] : CREAM; ch = '@'; f = edge ? 0.8 : 1; }   // the knot: lit, so it stands out
+      if (part === 'T') f *= 0.9;
+      const rgb = col.map(v => Math.min(255, Math.round(v * f))).join(',');
+      line += '<span style="color:rgb(' + rgb + ')">' + ch + '</span>';
+    }
+    out.push(line);
+  });
+  document.getElementById('bow').innerHTML = out.join('\n');
+})();
+</script>
 <button id="snd" type="button" aria-label="Müzik">
   <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -318,11 +339,13 @@
     red: [228, 82, 72], blue: [72, 126, 222], green: [82, 176, 98], purple: [156, 108, 206],
     gold: [240, 186, 80], white: [240, 238, 230], pink: [234, 140, 180], orange: [238, 146, 76],
     ice: [176, 206, 236],
+    // gothic palette
+    burgundy: [92, 10, 32], obsidian: [74, 64, 84], antique: [196, 150, 78], silver: [172, 172, 186], emerald: [30, 150, 105],
   };
   const giftDefs = [
-    ['red', 'gold'], ['blue', 'gold'], ['green', 'red'], ['purple', 'gold'], ['gold', 'red'],
-    ['red', 'white'], ['blue', 'red'], ['green', 'gold'], ['pink', 'white'], ['orange', 'green'],
-    ['red', 'gold'], ['blue', 'white'],
+    ['burgundy', 'antique'], ['obsidian', 'burgundy'], ['emerald', 'antique'], ['burgundy', 'obsidian'], ['obsidian', 'antique'],
+    ['silver', 'burgundy'], ['burgundy', 'antique'], ['emerald', 'obsidian'], ['obsidian', 'silver'], ['burgundy', 'emerald'],
+    ['antique', 'burgundy'], ['obsidian', 'emerald'],
   ];
   const gifts = [];
   giftDefs.forEach((d, i) => {
@@ -385,12 +408,14 @@
           ca * Math.cos(t), Math.sin(t) + 0.3, sa * Math.cos(t), typeof col === 'function' ? col(u) : col, group, u, shine);
     }
   }
-  spiral(3.5, 0, 0.03, [226, 80, 70], G_GARLAND, 9000, 0.5);
-  // second ribbon, gold & black stripes, running between the red loops (same gentle pitch)
-  spiral(3.5, Math.PI, 0.028, u => (Math.floor(u * 80) % 2 ? [58, 48, 38] : [240, 190, 74]), G_GARLAND, 8500, 0.7);
+  // gothic look: deep burgundy velvet ribbon
+  spiral(3.5, 0, 0.03, [88, 8, 30], G_GARLAND, 9000, 0.2);
+  // second ribbon, antique gold & black stripes, running between the burgundy loops, running between the burgundy loops
+  spiral(3.5, Math.PI, 0.028, u => (Math.floor(u * 80) % 2 ? [62, 46, 52] : [200, 152, 76]), G_GARLAND, 8500, 0.6);
 
   // ---- Ornaments: many, big, spread over the surface
-  const ORN = [PAL.red, PAL.gold, PAL.blue, PAL.pink, PAL.ice, PAL.orange, PAL.red, PAL.gold, PAL.blue];
+  // gothic ornaments: burgundy, black glass, antique gold, old silver
+  const ORN = [PAL.burgundy, PAL.antique, PAL.obsidian, PAL.burgundy, PAL.silver, PAL.burgundy, PAL.obsidian, PAL.antique, PAL.burgundy];
   const ornaments = [];
   let tries = 0;
   while (ornaments.length < 55 && tries < 20000) {
@@ -403,7 +428,8 @@
     if (ornaments.some(q => Math.hypot(q.x - o.x, q.y - o.y, q.z - o.z) < (q.s + o.s) * 2.0)) continue;
     o.col = ORN[ornaments.length % ORN.length];
     o.pat = ornaments.length % 5;
-    o.alt = o.col === PAL.gold ? PAL.red : o.col === PAL.ice ? PAL.white : PAL.gold;
+    o.alt = o.col === PAL.burgundy ? PAL.antique : o.col === PAL.obsidian ? PAL.burgundy
+          : o.col === PAL.antique ? PAL.burgundy : PAL.obsidian;
     o.delay = (1 - (h - 0.04) / 0.86) * 3.0 + rnd(0, 0.35);
     ornaments.push(o);
   }
@@ -740,6 +766,9 @@
         const nh = (nx * HX + ny * HY + nz * HZ) / HL;
         if (nh > 0) spec = Math.pow(nh, 28) * SHINE[i];
       }
+      // never let a surface sink to near-black: dark cells read as holes in the tree
+      if (g === G_TREE) { const m = CG[i] * b; if (m < 64) b *= 64 / Math.max(m, 1); }
+      else if (g === G_GARLAND || g === G_ORN || g === G_GIFT) b = Math.max(b, 0.65);
       if (b > 1.3) b = 1.3;
       zbuf[idx] = zc;
       const bi = Math.min(1, b * 0.8 + spec);
